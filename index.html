@@ -1,220 +1,180 @@
 <!doctype html>
 <html lang="en">
-
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description"
-    content="EmbroMaster: Controllable Multi-Stitch Embroidery Synthesis with Craft-Aware Planning. StitchAtlas dataset, method, results, and qualitative comparisons.">
-  <meta name="theme-color" content="#356e67">
-  <title>EmbroMaster: Controllable Multi-Stitch Embroidery Synthesis with Craft-Aware Planning</title>
-
-    <link rel="stylesheet" href="assets/style.css">
-    <script src="assets/script.js" defer></script>
+  <meta name="theme-color" content="#f4f2ea">
+  <meta name="description" content="EmbroMaster: Controllable Multi-Stitch Embroidery Synthesis with Craft-Aware Planning. Explore a new dialogue between Su embroidery and generative intelligence.">
+  <title>EmbroMaster — The Silk Gallery</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="comparison.css">
+  <script src="script.js" defer></script>
+  <script src="comparison-data.js" defer></script>
+  <script src="comparisons.js" defer></script>
 </head>
-
 <body>
-  <header class="hero">
-    <h1><span class="title-line"><span class="project-name">EmbroMaster:</span> Controllable Multi-Stitch Embroidery
-        Synthesis</span> <span class="title-line">with Craft-Aware Planning</span></h1>
-    <div class="author-info" aria-label="Authors and affiliations">
-      <p class="authors">
-        <a href="#" class="author-link">Zhanlin Chen</a><sup>1,*</sup>,
-        <a href="https://edward3862.github.io/" class="author-link" target="_blank" rel="noopener noreferrer">Zheng Gu</a><sup>2,*</sup>,
-        <a href="#" class="author-link">Hao Liang</a><sup>1</sup>,
-        <a href="#" class="author-link">Wenhua Shi</a><sup>3,†</sup>,
-        <a href="http://jinxin.me/" class="author-link" target="_blank" rel="noopener noreferrer">Xin Jin</a><sup>4,5</sup>,
-        <a href="https://cs.nju.edu.cn/huojing/" class="author-link" target="_blank" rel="noopener noreferrer">Jing Huo</a><sup>1,†</sup>,
-        <a href="https://cs.nju.edu.cn/gaoyang/" class="author-link" target="_blank" rel="noopener noreferrer">Yang Gao</a><sup>1</sup>
-      </p>
-      <div class="affiliations" aria-label="Author affiliations">
-        <span class="affiliation-item"><sup>1</sup> State Key Laboratory for Novel Software Technology, Nanjing University</span>
-        <span class="affiliation-item"><sup>2</sup> College of Computer Science and Software Engineering, Shenzhen University</span>
-        <span class="affiliation-item"><sup>3</sup> School of Art and Design, Shanghai Institute of Technology</span>
-        <span class="affiliation-item"><sup>4</sup> Beijing Electronic Science and Technology Institute</span>
-        <span class="affiliation-item"><sup>5</sup> State Key Laboratory of General Artificial Intelligence, Beijing Institute for General Artificial Intelligence (BIGAI)</span>
-      </div>
-      <p class="author-notes"><sup>*</sup> Equal contribution. <sup>†</sup> Corresponding author.</p>
-    </div>
+  <a class="skip" href="#research">Skip to research</a>
+  <header class="site-header">
+    <a class="wordmark" href="#top" aria-label="EmbroMaster home"><svg class="needle-mark" viewBox="0 0 36 36" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M7 32 20.5 6.3c1.1-2.1 2.5-3 3.7-2.3s1.1 2.3-.2 4.3L7 32Z" stroke-width="1.2"/><ellipse cx="22.5" cy="6.7" rx=".75" ry="1.6" transform="rotate(32 22.5 6.7)" stroke-width=".9"/><path d="M22.5 6.7C30.5.3 35 11.8 28.3 16.8c-4.2 3.2-5.2 6.1-2.8 9.4 1.6 2.2 4.1 2.5 6.5.7" stroke-width="1" opacity=".8"/></svg><span>EmbroMaster</span></a>
+    <nav aria-label="Main navigation"><a href="#research">Research</a><a href="#stitches">Stitches</a><a href="#collection">Collection</a><a href="#method">Method</a><a href="#dataset">Dataset</a><a href="#comparisons">Comparisons</a></nav>
   </header>
   <main>
-    <aside id="tldr" class="tldr container" aria-label="TLDR">
-      <p><strong>TLDR:</strong> EmbroMaster turns flat designs into controllable multi-stitch embroideries through
-        craft-aware planning, using an editable embroidery blueprint to guide synthesis and support interactive,
-        region-level stitch editing.</p>
-    </aside>
-    <section id="overview" class="tinted" aria-labelledby="overview-title">
-      <div class="container">
-        <h2 id="overview-title">Overview</h2>
-        <figure class="">
-          <button class="figure-button" type="button" data-title="EmbroMaster overview"
-            aria-label="Enlarge embromaster overview">
-            <img src="assets/images/teaser_final.webp" width="3200" height="1392"
-              alt="Overview of EmbroMaster: a flat design, stitch planning and editing, and generated multi-stitch embroideries."
-              fetchpriority="high" decoding="async">
-          </button>
-          <figcaption>Controllable multi-stitch embroidery with EmbroMaster. Left: Embroideries generated from flat
-            designs with automatically planned or user-assigned stitches. Right: A single embroidery combining six
-            stitch types, with details of thread textures.</figcaption>
-        </figure>
-      </div>
-    </section>
-    <section id="abstract" aria-labelledby="abstract-title">
-      <div class="container">
-        <h2 id="abstract-title">Abstract</h2>
-        <div class="prose">
-          <p>Generating embroidery takes more than imitating thread texture: a model must decide which stitch suits each
-            region and render several distinct stitches together in one image. However, current generative models lack
-            the embroidery knowledge to plan which stitch a region should use. Even when specific rules are given, they
-            still struggle to render multiple stitches in one image. In this paper, we present EmbroMaster to address
-            these problems. We first construct StitchAtlas, a multi-stitch embroidery dataset. We collect real
-            embroidery samples and train models on them to expand the dataset with high-quality synthetic images, along
-            with stitch craft knowledge collected from embroidery experts. We then introduce a craft-aware planning
-            agent. It takes a flat design and user constraints as input and produces a structured stitch plan, called an
-            embroidery blueprint, that assigns a stitch to each region. Finally, we develop a multi-stitch synthesis
-            pipeline that follows the blueprint to generate embroidery images and supports interactive, region-level
-            stitch editing. Experiments on six stitch types demonstrate that our method achieves better generation
-            quality than existing methods. Embroidery experts also rate our results higher on stitch assignment
-            appropriateness and visual realism, suggesting the potential of our method for various application
-            scenarios.</p>
+    <section class="hero wrap" id="top" aria-labelledby="project-name">
+      <div class="eyebrow hero-eyebrow"><span>SU EMBROIDERY × GENERATIVE INTELLIGENCE</span><span lang="zh">江南绣意 · 以针为笔</span></div>
+      <div class="masthead"><h1 id="project-name">EmbroMaster</h1><span class="seal" lang="zh" aria-label="苏绣">苏<br>绣</span></div>
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <span class="section-kicker">A dialogue between craft & computation</span>
+          <h2>Controllable Multi-Stitch <br>Embroidery Synthesis <br><em>with Craft-Aware Planning</em></h2>
+          <p>EmbroMaster turns flat designs into controllable <span class="keep-word">multi-stitch</span> embroideries through <span class="keep-word">craft-aware</span> planning, using an editable embroidery blueprint to guide synthesis and support interactive, <span class="keep-word">region-level</span> stitch editing.</p>
+          <div class="hero-actions"><a class="button solid" href="https://arxiv.org/pdf/2611.35475" target="_blank" rel="noopener">Read the paper</a><a class="text-link" href="#collection">Explore the collection</a></div>
+          <div class="hero-footnote"><p>Each region, a considered stitch.</p><p>Each image, a conversation with craft.</p></div>
         </div>
-      </div>
-    </section>
-    <section id="dataset" class="tinted" aria-labelledby="dataset-title">
-      <div class="container">
-        <h2 id="dataset-title">StitchAtlas Dataset Construction</h2>
-        <figure class="">
-          <button class="figure-button" type="button" data-title="StitchAtlas dataset construction"
-            aria-label="Enlarge stitchatlas dataset construction">
-            <img src="assets/images/dataset_final.webp" width="3200" height="1621"
-              alt="StitchAtlas dataset construction pipeline, including real sample collection, data expansion, and expert filtering."
-              loading="lazy" decoding="async">
-          </button>
-          <figcaption>StitchAtlas combines design–stitch pairs with stitch craft knowledge. Real sample collection and
-            stitch-specific expansion provide real and synthetic embroideries. Paired design-stitch data curation
-            converts them to flat-color designs and uses expert filtering to select high-quality aligned design-stitch
-            pairs for training stitch-specific renderers. In parallel, stitch craft knowledge curation formalizes expert
-            rules for craft-aware planning.</figcaption>
-        </figure>
-        <figure class="real-samples">
-          <button class="figure-button" type="button" data-title="Real Su embroidery samples"
-            aria-label="Enlarge real su embroidery samples">
-            <img src="assets/images/realdata.webp" width="3124" height="1739"
-              alt="High-resolution views of real Su embroidery samples illustrating different stitch structures."
-              loading="lazy" decoding="async">
-          </button>
-          <figcaption>High-resolution samples of real Su embroidery reveal the distinctive thread structures and
-            textures of different stitch types.</figcaption>
-        </figure>
-      </div>
-    </section>
-    <section id="method" aria-labelledby="method-title">
-      <div class="container">
-        <h2 id="method-title">Method</h2>
-        <figure class="">
-          <button class="figure-button" type="button" data-title="EmbroMaster method"
-            aria-label="Enlarge embromaster method">
-            <img src="assets/images/method_final.webp" width="3200" height="1730"
-              alt="EmbroMaster framework with craft-aware planning, an editable embroidery blueprint, stitch-specific rendering, and multi-stitch synthesis."
-              loading="lazy" decoding="async">
-          </button>
-          <figcaption>In Stage 1 (craft-aware planning), the planning agent uses stitch craft knowledge to translate a
-            flat design and user constraints into an editable embroidery blueprint specifying semantic masks and stitch
-            assignments. Stage 2 (multi-stitch synthesis) uses these assignments to select only the required
-            stitch-specific LoRAs trained on design-stitch pairs for stitch-specific rendering. Area-ordered composition
-            uses the blueprint masks to blend regions from large to small, producing multi-stitch embroidery.
-          </figcaption>
-        </figure>
-      </div>
-    </section>
-    <section id="results" class="tinted" aria-labelledby="results-title">
-      <div class="container">
-        <h2 id="results-title">EmbroMaster Results</h2>
-        <div id="results-carousel" class="carousel" role="region" aria-roledescription="carousel"
-          aria-label="EmbroMaster generated results" tabindex="0">
-          <div class="carousel-stage">
-            <figure class="result-slide" role="group" aria-roledescription="slide" aria-label="1 of 4">
-              <button class="figure-button" type="button" data-title="Results 1" aria-label="Enlarge results 1">
-                <img src="assets/images/ours-1.png" width="6281" height="7910"
-                  alt="EmbroMaster generated embroidery results, sheet 1 of 4." fetchpriority="high" decoding="async">
-              </button>
-
-            </figure>
-            <figure class="result-slide" role="group" aria-roledescription="slide" aria-label="2 of 4" hidden>
-              <button class="figure-button" type="button" data-title="Results 2" aria-label="Enlarge results 2">
-                <img src="assets/images/ours-2.png" width="6239" height="7855"
-                  alt="EmbroMaster generated embroidery results, sheet 2 of 4." fetchpriority="high" decoding="async">
-              </button>
-
-            </figure>
-            <figure class="result-slide" role="group" aria-roledescription="slide" aria-label="3 of 4" hidden>
-              <button class="figure-button" type="button" data-title="Results 3" aria-label="Enlarge results 3">
-                <img src="assets/images/ours-3.png" width="6259" height="7855"
-                  alt="EmbroMaster generated embroidery results, sheet 3 of 4." fetchpriority="high" decoding="async">
-              </button>
-
-            </figure>
-            <figure class="result-slide" role="group" aria-roledescription="slide" aria-label="4 of 4" hidden>
-              <button class="figure-button" type="button" data-title="Results 4" aria-label="Enlarge results 4">
-                <img src="assets/images/ours-4.png" width="6290" height="7856"
-                  alt="EmbroMaster generated embroidery results, sheet 4 of 4." fetchpriority="high" decoding="async">
-              </button>
-
-            </figure>
+        <figure class="hero-art hero-comparison">
+          <div class="transformation-frame" id="hero-transformation" style="--split:50%">
+            <img class="transformation-base" src="assets/hero/flowerbird-six-stitch.png" alt="EmbroMaster embroidery of flowers, two birds, and a bee, combining six stitch types." width="1024" height="1024" fetchpriority="high">
+            <div class="transformation-flat"><img src="assets/hero/flowerbird-flat.png" alt="The original flat design of flowers, two birds, and a bee." width="1024" height="1024" fetchpriority="high"></div>
+            <span class="transformation-label label-flat">Flat design</span>
+            <span class="transformation-label label-embroidery">Embroidery</span>
+            <span class="transformation-divider" aria-hidden="true"><span class="transformation-handle"></span></span>
+            <input id="hero-comparison-slider" class="transformation-range" type="range" min="0" max="100" value="50" aria-label="Reveal the flat design and embroidery comparison" aria-describedby="transformation-hint">
           </div>
-          <button class="carousel-arrow prev" type="button" aria-label="Previous result"
-            aria-controls="results-carousel">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="m15 5-7 7 7 7" />
-            </svg>
-          </button>
-          <button class="carousel-arrow next" type="button" aria-label="Next result" aria-controls="results-carousel">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="m9 5 7 7-7 7" />
-            </svg>
-          </button>
-        </div>
-        <p class="result-caption">Multi-stitch embroideries generated by EmbroMaster from diverse flat designs.</p>
-        <div class="carousel-controls">
-          <div class="pagination" role="group" aria-label="Choose a result">
-            <button type="button" data-slide-to="0" aria-label="Show result 1" aria-current="true"></button>
-            <button type="button" data-slide-to="1" aria-label="Show result 2"></button>
-            <button type="button" data-slide-to="2" aria-label="Show result 3"></button>
-            <button type="button" data-slide-to="3" aria-label="Show result 4"></button>
-          </div>
-          <span id="result-counter" class="result-counter" aria-hidden="true">1 / 4</span>
-        </div>
-        <span id="result-announcement" class="sr-only" aria-live="polite" aria-atomic="true">Result 1 of 4</span>
-      </div>
-    </section>
-    <section id="comparisons" aria-labelledby="comparisons-title">
-      <div class="container">
-        <h2 id="comparisons-title">Comparisons</h2>
-        <figure class="">
-          <button class="figure-button" type="button" data-title="Qualitative comparisons"
-            aria-label="Enlarge qualitative comparisons">
-            <img src="assets/images/qualitative_final.webp" width="3200" height="2497"
-              alt="Qualitative comparison of stitch assignment and embroidery generation by EmbroMaster, GPT, Gemini, and Qwen."
-              loading="lazy" decoding="async">
-          </button>
-          <figcaption>Given the same inputs, EmbroMaster, GPT, Gemini, and Qwen generate stitch assignments and
-            embroideries. Boxes show enlarged details; underlined entries indicate inappropriate stitch assignments.
-          </figcaption>
+          <figcaption id="transformation-hint">Slide to see the transformation</figcaption>
+          <span class="vertical-note" lang="zh" aria-hidden="true">一针一线　皆有章法</span>
         </figure>
       </div>
     </section>
+
+    <section class="research-section wrap reveal" id="research" aria-labelledby="research-title">
+      <div class="research-heading">
+      <div class="section-heading"><span class="section-kicker" lang="zh">缘起 · The research</span><h2 id="research-title">Beyond texture.<br><em>Toward the logic of craft.</em></h2></div>
+      <div class="authors-block">
+        <p class="authors">
+          <span class="author">Zhanlin Chen<sup>1,*</sup></span>
+          <span class="author"><a href="https://edward3862.github.io/" target="_blank" rel="noopener">Zheng Gu</a><sup>2,*</sup></span>
+          <span class="author">Hao Liang<sup>1</sup></span>
+          <span class="author">Wenhua Shi<sup>3,†</sup></span>
+          <span class="author"><a href="http://jinxin.me/" target="_blank" rel="noopener">Xin Jin</a><sup>4,5</sup></span>
+          <span class="author"><a href="https://cs.nju.edu.cn/huojing/" target="_blank" rel="noopener">Jing Huo</a><sup>1,†</sup></span>
+          <span class="author"><a href="https://cs.nju.edu.cn/gaoyang/" target="_blank" rel="noopener">Yang Gao</a><sup>1</sup></span>
+        </p>
+          <div class="affiliations" role="group" aria-label="Affiliations and author notes">
+            <p><sup>1</sup> State Key Laboratory for Novel Software Technology, Nanjing University</p>
+            <p><sup>2</sup> College of Computer Science and Software Engineering, Shenzhen University</p>
+            <p><sup>3</sup> School of Art and Design, Shanghai Institute of Technology</p>
+            <p><sup>4</sup> Beijing Electronic Science and Technology Institute</p>
+            <p><sup>5</sup> State Key Laboratory of General Artificial Intelligence,<br>Beijing Institute for General Artificial Intelligence (BIGAI)</p>
+            <p><sup>*</sup> Equal contribution. <sup>†</sup> Corresponding author.</p>
+          </div>
+      </div>
+      </div>
+      <div class="research-copy"><p>Generating embroidery takes more than imitating thread texture: a model must decide which stitch suits each region and render several distinct stitches together in one image. However, current generative models lack the embroidery knowledge to plan which stitch a region should use. Even when specific rules are given, they still struggle to render multiple stitches in one image. In this paper, we present EmbroMaster to address these problems. We first construct StitchAtlas, a multi-stitch embroidery dataset. We collect real embroidery samples and train models on them to expand the dataset with high-quality synthetic images, along with stitch craft knowledge collected from embroidery experts. We then introduce a craft-aware planning agent. It takes a flat design and user constraints as input and produces a structured stitch plan, called an embroidery blueprint, that assigns a stitch to each region. Finally, we develop a multi-stitch synthesis pipeline that follows the blueprint to generate embroidery images and supports interactive, region-level stitch editing. Experiments on six stitch types demonstrate that our method achieves better generation quality than existing methods. Embroidery experts also rate our results higher on stitch assignment appropriateness and visual realism, suggesting the potential of our method for various application scenarios.</p></div>
+    </section>
+
+    <section class="atlas-section" id="stitches" aria-labelledby="stitches-title">
+      <div class="wrap">
+        <div class="atlas-heading reveal"><div><span class="section-kicker" lang="zh">针法 · A vocabulary of thread</span><h2 id="stitches-title">Six stitches.<br><em>Many expressions.</em></h2></div><p>Point-based, line-based, surface-based stitches. A stitch vocabulary gives the planning agent a way to reason about the structure of an embroidery.</p></div>
+        <div class="stitch-grid reveal" aria-label="Six stitch types, illustrated with real Su embroidery textures">
+          <article class="stitch"><img class="stitch-texture" src="assets/stitches/knot.webp" alt="Real Su embroidery texture: knot stitch." width="560" height="330" loading="lazy"><span class="stitch-type">POINT-BASED</span><h3>Knot</h3><p>Small raised points create granular detail.</p></article>
+          <article class="stitch"><img class="stitch-texture" src="assets/stitches/chain.webp" alt="Real Su embroidery texture: chain stitch." width="560" height="330" loading="lazy"><span class="stitch-type">LINE-BASED</span><h3>Chain</h3><p>A sequence of connected loops.</p></article>
+          <article class="stitch"><img class="stitch-texture" src="assets/stitches/plain.webp" alt="Real Su embroidery texture: plain stitch." width="560" height="330" loading="lazy"><span class="stitch-type">SURFACE-BASED</span><h3>Plain</h3><p>Parallel threads form a smooth surface.</p></article>
+          <article class="stitch"><img class="stitch-texture" src="assets/stitches/layered.webp" alt="Real Su embroidery texture: layered stitch." width="560" height="330" loading="lazy"><span class="stitch-type">SURFACE-BASED</span><h3>Layered</h3><p>Successive rows build overlapping texture.</p></article>
+          <article class="stitch"><img class="stitch-texture" src="assets/stitches/long-short.webp" alt="Real Su embroidery texture: long-short stitch." width="560" height="330" loading="lazy"><span class="stitch-type">SURFACE-BASED</span><h3>Long-short</h3><p>Alternating lengths soften transitions.</p></article>
+          <article class="stitch"><img class="stitch-texture" src="assets/stitches/crisscross.webp" alt="Real Su embroidery texture: crisscross stitch." width="560" height="330" loading="lazy"><span class="stitch-type">SURFACE-BASED</span><h3>Crisscross</h3><p>Intersecting threads create a fluffy texture.</p></article>
+        </div>
+        <p class="diagram-note">Texture details from real Su embroidery samples in StitchAtlas.</p>
+      </div>
+    </section>
+
+    <section class="collection-section wrap" id="collection" aria-labelledby="collection-title">
+      <div class="collection-layout reveal">
+      <div class="collection-heading"><div><span class="section-kicker" lang="zh">观绣 · The collection</span><h2 id="collection-title">A pattern.<br><em>Different possibilities.</em></h2></div></div>
+        <div class="collection-summary"><span class="section-kicker">SELECTED STUDY</span><h3 id="study-title">Flower & birds</h3><div class="mode-tabs" role="group" aria-label="Result mode"><button type="button" data-mode="input" aria-pressed="false">Flat design</button><button type="button" data-mode="decorative" aria-pressed="true">Decorative</button><button type="button" data-mode="realistic" aria-pressed="false">Realistic</button><button type="button" data-mode="edited" aria-pressed="false">Edited</button></div><p id="mode-description" class="mode-description">A result generated with decorative-style planning.</p></div>
+        <div class="collection-art"><div class="art-frame"><button class="image-button" id="result-zoom" data-zoom data-title="Flower & birds · Decorative" aria-label="Enlarge the selected embroidery result"><img id="result-image" src="assets/results/g15-decorative.webp" alt="Flower & birds, decorative embroidery result." width="1024" height="1024" loading="lazy"></button></div><div class="art-caption"><span id="result-label">FLOWER & BIRDS</span><span id="result-mode-label">Decorative</span></div></div>
+        <div class="collection-controls"><div class="study-index-heading"><span class="section-kicker">CHOOSE A STUDY</span><span class="index-count">9 highlights</span></div><div class="study-index" role="group" aria-label="Select a study">
+          <button type="button" data-study="g15" data-title="Flower & birds" aria-pressed="true" aria-label="Select flower and birds"><img src="assets/results/g15-decorative.webp" alt="" width="1024" height="1024" loading="lazy"><span>Flower & birds</span></button>
+          <button type="button" data-study="g01" data-title="Cat & butterfly" aria-pressed="false" aria-label="Select cat and butterfly"><img src="assets/results/g01-decorative.webp" alt="" width="1024" height="1024" loading="lazy"><span>Cat & butterfly</span></button>
+          <button type="button" data-study="g02" data-title="Flowers" aria-pressed="false" aria-label="Select flowers"><img src="assets/results/g02-decorative.webp" alt="" width="1024" height="1024" loading="lazy"><span>Flowers</span></button>
+          <button type="button" data-study="g03" data-title="Crab" aria-pressed="false" aria-label="Select crab"><img src="assets/results/g03-decorative.webp" alt="" width="1024" height="1024" loading="lazy"><span>Crab</span></button>
+          <button type="button" data-study="g14" data-title="Traditional figures" aria-pressed="false" aria-label="Select traditional figures"><img src="assets/results/g14-decorative.webp" alt="" width="1024" height="1024" loading="lazy"><span>Traditional figures</span></button>
+          <button type="button" data-study="g10" data-title="Birds & blossoms" aria-pressed="false" aria-label="Select birds and blossoms"><img src="assets/results/g10-decorative.webp" alt="" width="1024" height="1024" loading="lazy"><span>Birds & blossoms</span></button>
+          <button type="button" data-study="g12" data-title="Squirrels" aria-pressed="false" aria-label="Select squirrels"><img src="assets/results/g12-decorative.webp" alt="" width="1024" height="1024" loading="lazy"><span>Squirrels</span></button>
+          <button type="button" data-study="g16" data-title="Peony" aria-pressed="false" aria-label="Select peony"><img src="assets/results/g16-decorative.webp" alt="" width="1024" height="1024" loading="lazy"><span>Peony</span></button>
+          <button type="button" data-study="g09" data-title="Monk" aria-pressed="false" aria-label="Select monk"><img src="assets/results/g09-decorative.webp" alt="" width="1024" height="1024" loading="lazy"><span>Monk</span></button>
+        </div><p class="collection-hint">Select the large image to inspect its thread detail.</p><div class="complete-collection"><label for="study-archive">Browse all 20 studies</label><select id="study-archive"><option value="g01">Cat &amp; butterfly</option><option value="g02">Flowers</option><option value="g03">Crab</option><option value="g04">Dragon</option><option value="g05">Cat &amp; fish</option><option value="g06">Hydrangea</option><option value="g07">Panda</option><option value="g08">Rooster</option><option value="g09">Monk</option><option value="g10">Birds &amp; blossoms</option><option value="g11">Deer</option><option value="g12">Squirrels</option><option value="g13">Daisy</option><option value="g14">Traditional figures</option><option value="g15" selected>Flower &amp; birds</option><option value="g16">Peony</option><option value="g17">Birdcage</option><option value="g18">Magnolia</option><option value="g19">Two scholars</option><option value="g20">Mandarin ducks &amp; lotus</option></select></div></div>
+      </div><p id="result-announcement" class="sr-only" aria-live="polite" aria-atomic="true">Flower & birds, decorative result.</p>
+    </section>
+
+    <section class="method-section" id="method" aria-labelledby="method-title"><div class="wrap">
+      <div class="section-heading method-heading reveal"><div><span class="section-kicker" lang="zh">章法 · The method</span><h2 id="method-title">Plan with knowledge.<br><em>Render with character.</em></h2></div><p class="method-intro">An embroidery blueprint connects craft-aware planning with multi-stitch synthesis, and gives users an explicit point of control.</p></div>
+      <div class="method-steps reveal"><article><span class="step-label">CRAFT-AWARE PLANNING</span><h3>Understand the design.</h3><p>The planning agent reasons over semantic regions, stitch craft knowledge, style, and stitch budget to choose appropriate stitches.</p></article><article><span class="step-label">EDITABLE EMBROIDERY BLUEPRINT</span><h3>Give every region a role.</h3><p>Semantic masks and stitch assignments form a structured plan. Users can revise assignments at the region level.</p></article><article><span class="step-label">MULTI-STITCH SYNTHESIS</span><h3>Bring the threads together.</h3><p>Stitch-specific LoRAs render the design. Area-ordered composition blends regions from large to small to retain local detail.</p></article></div>
+      <figure class="paper-figure reveal"><button class="image-button" data-zoom data-title="EmbroMaster framework" aria-label="Enlarge the method diagram"><img src="assets/figures/method_final.webp" alt="EmbroMaster framework: craft-aware planning, editable embroidery blueprint, stitch-specific rendering, and area-ordered composition." width="3200" height="1730" loading="lazy"></button><figcaption>The complete framework. Select the diagram to explore it at a larger scale.</figcaption></figure>
+    </div></section>
+
+    <section class="dataset-section wrap" id="dataset" aria-labelledby="dataset-title"><div class="dataset-intro reveal"><div><span class="section-kicker" lang="zh">积绣成谱 · StitchAtlas</span><h2 id="dataset-title">A foundation<br><em>rooted in real craft.</em></h2></div><div><p>StitchAtlas construction: real sample collection and stitch-specific expansion provide embroidery examples; paired data curation and expert filtering produce aligned design–stitch pairs. Expert craft knowledge is curated in parallel to guide planning.</p></div></div>
+      <figure class="paper-figure reveal"><button class="image-button" data-zoom data-title="StitchAtlas construction" aria-label="Enlarge StitchAtlas dataset construction"><img src="assets/figures/dataset_final.webp" alt="StitchAtlas construction through real sample collection, stitch-specific expansion, paired data curation, and expert craft knowledge." width="3200" height="1621" loading="lazy"></button><figcaption>The dataset construction diagram. Select the diagram to explore it at a larger scale.</figcaption></figure>
+    </section>
+
+    <section class="comparison-section wrap" id="comparisons" aria-labelledby="comparison-title">
+      <div class="comparison-heading reveal"><div><span class="section-kicker" lang="zh">鉴别 · Qualitative comparisons</span><h2 id="comparison-title">The detail<br><em>makes the difference.</em></h2></div><p>We compare both the appropriateness of a stitch assignment and how faithfully its texture appears in the generated image.</p></div>
+      <div class="comparison-explorer reveal" aria-busy="false">
+        <div class="comparison-cases" role="group" aria-label="Choose a comparison case">
+          <button type="button" data-comparison-case="mantis" aria-pressed="true" tabindex="0"><img src="assets/comparisons/mantis-input.webp" alt="" width="1024" height="1024" loading="lazy" ><span>Flower &amp; mantis</span></button>
+          <button type="button" data-comparison-case="garden" aria-pressed="false" tabindex="-1"><img src="assets/comparisons/garden-input.webp" alt="" width="1024" height="1024" loading="lazy" ><span>Scene &amp; bridge</span></button>
+          <button type="button" data-comparison-case="bees" aria-pressed="false" tabindex="-1"><img src="assets/comparisons/bees-input.webp" alt="" width="1024" height="1024" loading="lazy" ><span>Bees &amp; blossoms</span></button>
+        </div>
+        <div class="comparison-context">
+          <button type="button" class="comparison-input image-button" id="comparison-input" data-zoom data-title="Flower &amp; mantis · Flat design" aria-label="Enlarge Flower &amp; mantis flat design"><img src="assets/comparisons/mantis-input.webp" alt="Flower &amp; mantis: flat design." width="1024" height="1024" loading="lazy" ></button>
+          <div class="comparison-brief"><span class="comparison-label">FLAT DESIGN &amp; CONSTRAINTS</span><h3 id="comparison-case-title">Flower &amp; mantis</h3><dl class="comparison-constraints"><div><dt>Style</dt><dd id="comparison-style">Decorative</dd></div><div><dt>Stitch budget</dt><dd id="comparison-budget">2</dd></div></dl></div>
+          <label class="comparison-baseline-control" for="comparison-baseline">Compare with<select id="comparison-baseline"><option value="gpt">GPT-6 + GPT Image</option><option value="gemini">Gemini + Nano Banana</option><option value="qwen">Qwen + Qwen Image</option></select></label>
+        </div>
+        <div class="comparison-results comparison-columns">
+          <article class="comparison-result" data-comparison-method="ours"><h3>EmbroMaster</h3><button type="button" class="image-button" data-zoom data-title="EmbroMaster · Flower &amp; mantis" aria-label="Enlarge EmbroMaster · Flower &amp; mantis" ><img src="assets/comparisons/mantis-ours.webp" alt="Flower &amp; mantis: EmbroMaster embroidery result." width="1024" height="1024" loading="lazy" ></button></article>
+          <article class="comparison-result is-selected-baseline" data-comparison-method="gpt"><h3>GPT-6 + GPT Image</h3><button type="button" class="image-button" data-zoom data-title="GPT-6 + GPT Image · Flower &amp; mantis" aria-label="Enlarge GPT-6 + GPT Image · Flower &amp; mantis" ><img src="assets/comparisons/mantis-gpt.webp" alt="Flower &amp; mantis: GPT-6 + GPT Image embroidery result." width="1024" height="1024" loading="lazy" ></button></article>
+          <article class="comparison-result" data-comparison-method="gemini"><h3>Gemini + Nano Banana</h3><button type="button" class="image-button" data-zoom data-title="Gemini + Nano Banana · Flower &amp; mantis" aria-label="Enlarge Gemini + Nano Banana · Flower &amp; mantis" ><img src="assets/comparisons/mantis-gemini.webp" alt="Flower &amp; mantis: Gemini + Nano Banana embroidery result." width="1024" height="1024" loading="lazy" ></button></article>
+          <article class="comparison-result" data-comparison-method="qwen"><h3>Qwen + Qwen Image</h3><button type="button" class="image-button" data-zoom data-title="Qwen + Qwen Image · Flower &amp; mantis" aria-label="Enlarge Qwen + Qwen Image · Flower &amp; mantis" ><img src="assets/comparisons/mantis-qwen.webp" alt="Flower &amp; mantis: Qwen + Qwen Image embroidery result." width="1024" height="1024" loading="lazy" ></button></article>
+        </div>
+        <div class="comparison-detail-heading"><div><span class="comparison-label">LOOK CLOSER</span></div><div class="comparison-regions" role="group" aria-label="Choose a detail region">
+          <button type="button" data-comparison-region="0" aria-pressed="true" tabindex="0">Petal</button>
+          <button type="button" data-comparison-region="1" aria-pressed="false" tabindex="-1">Mantis</button>
+        </div></div>
+        <div class="comparison-details comparison-columns">
+          <figure class="comparison-detail" data-comparison-method="ours"><figcaption><span class="comparison-detail-method">EmbroMaster</span></figcaption><button type="button" class="image-button" data-zoom data-title="EmbroMaster · Flower &amp; mantis · Petal" aria-label="Enlarge EmbroMaster · Flower &amp; mantis · Petal" ><img src="assets/comparisons/mantis-ours-petal.webp" alt="Flower &amp; mantis: EmbroMaster, petal detail." width="135" height="94" loading="lazy" ></button><p class="comparison-assignment"><span><span class="comparison-planned-prefix">Planned </span><span class="comparison-stitch-word">stitch</span></span><strong>Layered</strong></p></figure>
+          <figure class="comparison-detail is-selected-baseline" data-comparison-method="gpt"><figcaption><span class="comparison-detail-method">GPT-6 + GPT Image</span></figcaption><button type="button" class="image-button" data-zoom data-title="GPT-6 + GPT Image · Flower &amp; mantis · Petal" aria-label="Enlarge GPT-6 + GPT Image · Flower &amp; mantis · Petal" ><img src="assets/comparisons/mantis-gpt-petal.webp" alt="Flower &amp; mantis: GPT-6 + GPT Image, petal detail." width="132" height="94" loading="lazy" ></button><p class="comparison-assignment"><span><span class="comparison-planned-prefix">Planned </span><span class="comparison-stitch-word">stitch</span></span><strong>Layered</strong></p></figure>
+          <figure class="comparison-detail" data-comparison-method="gemini"><figcaption><span class="comparison-detail-method">Gemini + Nano Banana</span></figcaption><button type="button" class="image-button" data-zoom data-title="Gemini + Nano Banana · Flower &amp; mantis · Petal" aria-label="Enlarge Gemini + Nano Banana · Flower &amp; mantis · Petal" ><img src="assets/comparisons/mantis-gemini-petal.webp" alt="Flower &amp; mantis: Gemini + Nano Banana, petal detail." width="130" height="99" loading="lazy" ></button><p class="comparison-assignment"><span><span class="comparison-planned-prefix">Planned </span><span class="comparison-stitch-word">stitch</span></span><strong>Layered</strong></p></figure>
+          <figure class="comparison-detail" data-comparison-method="qwen"><figcaption><span class="comparison-detail-method">Qwen + Qwen Image</span></figcaption><button type="button" class="image-button" data-zoom data-title="Qwen + Qwen Image · Flower &amp; mantis · Petal" aria-label="Enlarge Qwen + Qwen Image · Flower &amp; mantis · Petal" ><img src="assets/comparisons/mantis-qwen-petal.webp" alt="Flower &amp; mantis: Qwen + Qwen Image, petal detail." width="184" height="104" loading="lazy" ></button><p class="comparison-assignment"><span><span class="comparison-planned-prefix">Planned </span><span class="comparison-stitch-word">stitch</span></span><strong><u>Crisscross</u></strong></p></figure>
+        </div>
+        <p class="comparison-reading-note">Stitch labels show each method’s assignment; images show its rendered result. Underlined assignments are marked as inappropriate in the paper.</p>
+        <details class="comparison-plans"><summary>View stitch assignments <span>For this design</span></summary><div class="comparison-plan-grid comparison-columns">
+          <article class="" data-comparison-method="ours"><h4>EmbroMaster</h4><ul class="comparison-plan-list"><li><strong>Knot: </strong><span>stamens, mantis</span></li><li><strong>Layered: </strong><span>flower, leaves</span></li></ul></article>
+          <article class="is-selected-baseline" data-comparison-method="gpt"><h4>GPT-6 + GPT Image</h4><ul class="comparison-plan-list"><li><strong>Knot: </strong><span>stamens, mantis</span></li><li><strong>Layered: </strong><span>flower, leaves</span></li></ul></article>
+          <article class="" data-comparison-method="gemini"><h4>Gemini + Nano Banana</h4><ul class="comparison-plan-list"><li><strong>Knot: </strong><span>stamens</span></li><li><strong>Layered: </strong><span>flower, <u>mantis</u>, …</span></li></ul></article>
+          <article class="" data-comparison-method="qwen"><h4>Qwen + Qwen Image</h4><ul class="comparison-plan-list"><li><strong>Knot: </strong><span>stamens, leaves</span></li><li><u><strong>Crisscross: </strong><span>mantis, flower</span></u></li></ul></article>
+        </div><p class="comparison-plan-note">Assignments follow the comparison figure. An ellipsis indicates additional regions omitted from that figure.</p></details>
+        <p class="sr-only" id="comparison-status" role="status" aria-live="polite" aria-atomic="true"></p>
+      </div>
+      <noscript><p class="comparison-reading-note">Enable JavaScript to switch comparison cases and detail regions.</p></noscript>
+    </section>
+
+    <section class="closing-section" id="citation" aria-labelledby="citation-title"><div class="wrap reveal">
+      <div class="citation-heading"><span class="section-kicker">Citation</span><h2 id="citation-title">Cite <em>EmbroMaster.</em></h2><p>If you find our work useful, please cite:</p></div>
+      <div class="citation-panel">
+        <div class="citation-toolbar"><span>BibTeX</span><button type="button" id="copy-citation">Copy citation</button></div>
+        <pre><code id="citation-code">@misc{chen2026embromastercontrollablemultistitchembroidery,
+      title={EmbroMaster: Controllable Multi-Stitch Embroidery Synthesis with Craft-Aware Planning},
+      author={Zhanlin Chen and Zheng Gu and Hao Liang and Wenhua Shi and Xin Jin and Jing Huo and Yang Gao},
+      year={2026},
+      eprint={2611.35475},
+      archivePrefix={arXiv},
+      primaryClass={cs.CV},
+      url={https://arxiv.org/abs/2611.35475},
+}</code></pre>
+        <p id="citation-status" class="sr-only" role="status" aria-live="polite"></p>
+      </div>
+      <a class="button solid" href="https://arxiv.org/pdf/2611.35475" target="_blank" rel="noopener">Read the paper</a>
+    </div></section>
   </main>
-  <dialog id="image-viewer" class="lightbox" aria-labelledby="viewer-title">
-    <div class="lightbox-shell">
-      <div class="lightbox-toolbar">
-        <h2 id="viewer-title" class="lightbox-title">Figure preview</h2>
-        <button id="viewer-zoom" type="button" aria-pressed="false">Original size</button>
-        <button id="viewer-close" class="close-button" type="button" aria-label="Close image preview"
-          autofocus>×</button>
-      </div>
-      <div id="viewer-content" class="lightbox-content"><img id="viewer-image" alt=""></div>
-    </div>
-  </dialog>
+  <footer class="site-footer wrap"><a href="#top">EmbroMaster</a></footer>
+  <dialog class="lightbox" id="lightbox" aria-labelledby="lightbox-title"><div class="lightbox-toolbar"><h2 id="lightbox-title">Image detail</h2><div><button type="button" id="zoom-toggle" aria-pressed="false">Original size</button><button type="button" id="close-lightbox" aria-label="Close image detail">Close <span aria-hidden="true">×</span></button></div></div><div class="lightbox-canvas" id="lightbox-canvas"><img id="lightbox-image" alt=""></div></dialog>
 </body>
-
 </html>
