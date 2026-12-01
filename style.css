@@ -273,3 +273,10 @@
   .method-steps .step-label{font-size:11px}
   .method-steps h3{font-size:32px;min-height:0}
 }
+
+/* Extend the Method background through StitchAtlas without changing content alignment. */
+.dataset-section{position:relative;isolation:isolate}
+.dataset-section::before{
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:#e8ebe3;box-shadow:0 0 0 100vmax #e8ebe3;clip-path:inset(0 -100vmax);
+}
