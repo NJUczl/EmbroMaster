@@ -280,3 +280,14 @@
   content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
   background:#e8ebe3;box-shadow:0 0 0 100vmax #e8ebe3;clip-path:inset(0 -100vmax);
 }
+
+/* The project video continues the ivory opening and uses the shared page edges. */
+.video-section{padding:44px 0 56px;border-top:1px solid var(--line);background:var(--paper)}
+.video-section .section-kicker{font-family:var(--sans);font-size:12px;line-height:1.6;letter-spacing:.16em;margin:0 0 22px;font-weight:500}
+.video-frame{border:1px solid var(--line);background:var(--paper-light)}
+.project-video{display:block;width:100%;height:auto;aspect-ratio:16 / 9;object-fit:contain;background:var(--paper-light)}
+.project-video:focus-visible{outline:2px solid var(--red);outline-offset:4px}
+@media(max-width:800px){
+  .video-section{padding:32px 0 40px}
+  .video-section .section-kicker{margin-bottom:18px}
+}
